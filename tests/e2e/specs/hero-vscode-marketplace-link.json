@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "hero-vscode-marketplace-link",
+    "kind": "interactive",
+    "goal": "The hero Get it for VS Code button opens the agentgloss VS Code Marketplace listing in a new tab",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Press the Get it for VS Code button"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectPath": "/"
+      },
+      {
+        "afterStep": 0,
+        "assert": "Pressing Get it for VS Code opens https://marketplace.visualstudio.com/items?itemName=InnopiaPteLtd.agentgloss in a new tab while the home page stays open"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "home-page-tour",
+    "kind": "interactive",
+    "goal": "Open the home page and see the header with the logo next to the Agent Gloss name",
+    "requirementIndexes": [
+      0
+    ],
+    "acceptanceCriteriaIndexes": [
+      0
+    ],
+    "steps": [
+      "Press the Copy button next to the curl install command",
+      "Open the cargo tab in the install block",
+      "Press How it works",
+      "Press Agents",
+      "Press Commands",
+      "Press FAQ"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Review AI agent specs and plans"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "cargo install agentgloss"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "agloss request"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "agloss install claude"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "agloss review"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Which platforms does agentgloss support?"
+      }
+    ]
+  }
+}

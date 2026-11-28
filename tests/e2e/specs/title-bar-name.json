@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "title-bar-name",
+    "kind": "interactive",
+    "goal": "The header brand and browser title read Agent Gloss with no blinking block",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Open the VS Code tab in the Install method tabs"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Install from the Marketplace"
+      },
+      {
+        "afterStep": 0,
+        "assert": "The browser tab title reads Agent Gloss"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "vscode-marketplace-listing-link",
+    "kind": "interactive",
+    "goal": "Open the VS Code install tab and find the link to the exact Marketplace listing",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Select the VS Code tab in the Install method tabs"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Install from the Marketplace"
+      },
+      {
+        "afterStep": 0,
+        "assert": "The Install from the Marketplace link points to https://marketplace.visualstudio.com/items?itemName=InnopiaPteLtd.agentgloss"
+      }
+    ]
+  }
+}

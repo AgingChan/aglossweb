@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "crawler-files",
+    "kind": "interactive",
+    "goal": "Crawler and AI agent discovery files are served",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Open /robots.txt in the address bar",
+      "Open /sitemap.xml in the address bar",
+      "Open /llms.txt in the address bar"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "GPTBot"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "agentgloss"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "cargo install agentgloss"
+      }
+    ]
+  }
+}

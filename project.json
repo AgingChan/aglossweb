@@ -1,0 +1,19 @@
+{
+  "overview": "A home page for agentgloss, the terminal Markdown review tool for AI agent specs, now also available for VS Code.",
+  "features": [
+    "Install agentgloss with curl, cargo or from the VS Code Extension Marketplace",
+    "See which coding agents and editors agentgloss works with",
+    "Copy agent install recipes in one click",
+    "Answers to common questions, including VS Code support",
+    "Search and AI assistant friendly page details"
+  ],
+  "category": "landing-page",
+  "tags": [
+    "developer-tools",
+    "markdown",
+    "ai-agents",
+    "vs-code",
+    "seo"
+  ],
+  "last_updated": "2026-11-28T04:52:17.087Z"
+}

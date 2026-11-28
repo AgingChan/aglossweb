@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "vscode-faq-and-agents",
+    "kind": "interactive",
+    "goal": "See VS Code in the works-with section and read the VS Code FAQ answers",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Press Agents",
+      "Open the FAQ question Which platforms does agentgloss support?"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "agentgloss is also on the VS Code Extension Marketplace"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "supports Linux x86_64, macOS on Apple Silicon and Windows"
+      }
+    ]
+  }
+}

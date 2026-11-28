@@ -1,0 +1,64 @@
+# agentgloss
+
+> agentgloss is a free, open-source (MIT) terminal UI (TUI) written in Rust for reviewing long Markdown specs and plans produced by AI coding agents. A human annotates the document inline with comments and suggested edits anchored to exact lines, then hands the agent a numbered, paste-ready review.
+
+- Version: 1.0.1
+- License: MIT
+- Platforms: Linux x86_64, macOS Apple Silicon, Windows, VS Code (VS Code Extension Marketplace)
+- Command: agloss (short command for agentgloss)
+- VS Code: available on the VS Code Extension Marketplace (search "agentgloss" in the Extensions view)
+- Source: https://github.com/AgingChan/agentgloss
+
+## Install
+
+curl -fsSL https://raw.githubusercontent.com/AgingChan/agentgloss/main/install.sh | sh
+
+or
+
+cargo install agentgloss
+
+or, in VS Code, install the agentgloss extension (extension ID: InnopiaPteLtd.agentgloss) from its VS Code Extension Marketplace listing:
+https://marketplace.visualstudio.com/items?itemName=InnopiaPteLtd.agentgloss
+
+## Workflow
+
+1. The agent writes a spec or plan in Markdown and runs `agloss request`.
+2. The human runs `agloss review`, adds comments and suggested edits, and signs off with F10.
+3. The agent runs `agloss export` or `agloss wait` and addresses the numbered items.
+4. The agent runs `agloss resolve`.
+
+## Commands
+
+- `agloss review`: open a Markdown file in the TUI, add comments and suggested edits, and sign off.
+- `agloss request`: request a human review of a spec or plan from inside an agent.
+- `agloss wait`: block until the review is signed off, then hand it to the agent.
+- `agloss export`: export the review as a numbered prompt or as JSON.
+- `agloss status`: show the current review state of a document.
+- `agloss resolve`: mark the review round as addressed once the items are handled.
+- `agloss install`: install an agent recipe (claude, codex, gemini or generic).
+
+## Supported agents
+
+- Claude Code: `agloss install claude`
+- Codex CLI: `agloss install codex`
+- Gemini CLI: `agloss install gemini`
+- OpenCode, Aider and any other CLI agent: `agloss install generic`
+- VS Code: available on the VS Code Extension Marketplace (https://marketplace.visualstudio.com/items?itemName=InnopiaPteLtd.agentgloss)
+
+## Features
+
+- Inline comments and suggested edits anchored to lines and paragraphs
+- Numbered, paste-ready review output
+- Rendered Markdown with a raw-source toggle
+- Local images, SVG and Mermaid diagrams displayed in the terminal
+- Multi-round reviews: unresolved items carry forward and re-anchor by quote and context
+- Review state stored in a sidecar JSON file
+- Prompt and JSON export
+- Vim keys, standard keys and mouse support
+- Launch in a tmux popup
+
+## Links
+
+- GitHub: https://github.com/AgingChan/agentgloss
+- Install script: https://raw.githubusercontent.com/AgingChan/agentgloss/main/install.sh
+- VS Code Marketplace listing: https://marketplace.visualstudio.com/items?itemName=InnopiaPteLtd.agentgloss

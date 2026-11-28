@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "preview-comment-edits",
+    "kind": "interactive",
+    "goal": "See the agloss command, Windows support and the terminal UI and VS Code headline on the home page",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Press How it works",
+      "Open the Which platforms does agentgloss support? question"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "agloss request"
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "agentgloss request"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "in your terminal UI and VS Code"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Windows"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "is built in Rust and supports Linux x86_64, macOS on Apple Silicon and Windows"
+      }
+    ]
+  }
+}
