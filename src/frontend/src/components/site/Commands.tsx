@@ -7,7 +7,7 @@ export function Commands() {
       id="commands"
       label="Reference"
       title="Commands"
-      intro="A small CLI surface: one command for you, the rest for your agent. agloss is the short command for agentgloss."
+      intro="One static binary for specs, diffs, MCP, hooks, and CI gates. agloss is the short command for agentgloss."
     >
       <dl className="overflow-hidden rounded-lg border border-border bg-card">
         {COMMANDS.map((cmd, i) => (

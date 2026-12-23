@@ -2,23 +2,29 @@ import {
   Braces,
   Eye,
   FileOutput,
+  GitCompareArrows,
   Image,
   Keyboard,
-  ListOrdered,
   type LucideIcon,
   MessageSquareText,
+  PanelRight,
   PanelTop,
+  Plug,
   Repeat,
+  ShieldCheck,
 } from "lucide-react";
 import { FEATURES, type Feature } from "../../data/content";
 import { Section } from "./Section";
 
 const ICONS: Record<Feature["icon"], LucideIcon> = {
   message: MessageSquareText,
-  list: ListOrdered,
-  eye: Eye,
-  image: Image,
+  plug: Plug,
+  diff: GitCompareArrows,
+  sidebar: PanelRight,
   rounds: Repeat,
+  shield: ShieldCheck,
+  image: Image,
+  eye: Eye,
   json: Braces,
   export: FileOutput,
   keyboard: Keyboard,
@@ -30,8 +36,8 @@ export function Features() {
     <Section
       id="features"
       label="Features"
-      title="Everything a long spec review needs"
-      intro="Built for documents too long to review in a chat window, and for agents that need precise, structured feedback."
+      title="Everything a long spec or diff review needs"
+      intro="Built for plans, living specs, and local code diffs too long to review in chat — with zero open ports and full terminal + VS Code parity."
     >
       <figure className="mb-12 overflow-hidden rounded-lg border border-border bg-terminal shadow-terminal">
         <img

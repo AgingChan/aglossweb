@@ -10,8 +10,9 @@ export function Footer() {
         <div className="min-w-0">
           <p className="font-mono text-lg font-semibold">agentgloss</p>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-            Review AI agent specs and plans in your terminal UI and VS Code.
-            Free and open source under the MIT license.
+            Local-first, zero-port reviewer for AI agent plans, specs, and local
+            Git diffs in your terminal UI and VS Code. Free and open source
+            under the MIT license.
           </p>
           <pre className="mt-5 overflow-x-auto rounded-md border border-border bg-terminal px-4 py-3 font-mono text-xs text-foreground">
             <span className="select-none text-muted-foreground">$ </span>

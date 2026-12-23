@@ -94,6 +94,13 @@ export function InstallBlock() {
             curl
           </TabsTrigger>
           <TabsTrigger
+            value="powershell"
+            className={TAB_CLASS}
+            data-ocid="install.powershell.tab"
+          >
+            PowerShell
+          </TabsTrigger>
+          <TabsTrigger
             value="cargo"
             className={TAB_CLASS}
             data-ocid="install.cargo.tab"
@@ -110,6 +117,9 @@ export function InstallBlock() {
         </TabsList>
         <TabsContent value="curl" className="mt-0">
           <CommandLine command={INSTALL_COMMANDS.curl} id="curl" />
+        </TabsContent>
+        <TabsContent value="powershell" className="mt-0">
+          <CommandLine command={INSTALL_COMMANDS.powershell} id="powershell" />
         </TabsContent>
         <TabsContent value="cargo" className="mt-0">
           <CommandLine command={INSTALL_COMMANDS.cargo} id="cargo" />

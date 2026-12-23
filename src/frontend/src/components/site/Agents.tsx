@@ -8,7 +8,7 @@ export function Agents() {
       id="agents"
       label="Works with"
       title="Works with your coding agent"
-      intro="Install a recipe once and your agent knows how to request a review, wait for sign-off and resolve the round."
+      intro="Connect over zero-port stdio MCP, auto-intercept Claude Code's ExitPlanMode hook, or install a cross-agent SKILL.md and CLI recipe once."
       band
     >
       <ul aria-label="Supported agents" className="flex flex-wrap gap-3">
@@ -37,7 +37,7 @@ export function Agents() {
       </p>
       <div className="mt-10 overflow-hidden rounded-lg border border-border bg-terminal">
         <p className="border-b border-border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-          Agent recipes
+          MCP, hooks, skills & recipes
         </p>
         <ul className="divide-y divide-border">
           {RECIPES.map((recipe, i) => (

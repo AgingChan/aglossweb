@@ -19,7 +19,7 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.05fr_1fr]">
         <div className="min-w-0">
           <p className="animate-fade-up font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            Open-source Markdown review TUI
+            Local-first · zero network · zero open ports
           </p>
           <h1
             id="hero-heading"
@@ -35,10 +35,10 @@ export function Hero() {
             className="mt-6 max-w-xl animate-fade-up text-base text-muted-foreground md:text-lg"
             style={{ animationDelay: "160ms" }}
           >
-            Annotate Markdown inline with comments and suggested edits anchored
-            to exact lines, then hand your agent a numbered, paste-ready review.
-            Runs on Linux, macOS and Windows. Install with curl, with cargo, or
-            from the VS Code Extension Marketplace.
+            Annotate Markdown specs, plans, and local Git diffs inline with
+            line-anchored comments and suggested edits, then feed structured
+            reviews back to your agent over stdio MCP, Claude Code hooks, or
+            CLI. Runs on Linux, macOS and Windows.
           </p>
           <div
             className="mt-8 animate-fade-up"

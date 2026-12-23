@@ -4,23 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Agent Gloss</title>
-    <meta name="description" content="agentgloss is a free, open-source (MIT) Rust terminal UI for AI agent spec review, also on the VS Code Extension Marketplace. Annotate Markdown specs and Claude Code plans inline, then hand your agent a numbered, paste-ready review." />
-    <meta name="keywords" content="AI agent spec review, Markdown review TUI, Claude Code plan review, terminal Markdown reviewer, AI coding agent plan review, Codex CLI, Gemini CLI, Rust TUI, VS Code, VS Code extension, VS Code Extension Marketplace, agentgloss" />
+    <meta name="description" content="agentgloss is a free, open-source (MIT) local-first Rust reviewer for AI agent specs, plans, and local Git diffs in your terminal UI and VS Code — with zero open ports, stdio MCP, Claude Code ExitPlanMode hooks, and CI spec gates." />
+    <meta name="keywords" content="AI agent spec review, Markdown review TUI, Claude Code plan review, Claude Code ExitPlanMode hook, stdio MCP server, local Git diff review, spec-driven development, Codex CLI, Cursor, Gemini CLI, Rust TUI, VS Code extension, VS Code Extension Marketplace, agentgloss" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1c1b19" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://agentgloss.caffeine.xyz/" />
-    <meta property="og:title" content="agentgloss: review AI agent specs and plans in your terminal UI and VS Code" />
-    <meta property="og:description" content="agentgloss is a free, open-source (MIT) Rust terminal UI for AI agent spec review. Annotate Markdown specs and Claude Code plans inline, then hand your agent a numbered, paste-ready review." />
+    <meta property="og:title" content="agentgloss: review AI agent specs, plans, and diffs in your terminal UI and VS Code" />
+    <meta property="og:description" content="Local-first, zero-network Rust reviewer for AI agent specs, plans, and local Git diffs in your terminal UI and VS Code — with stdio MCP, Claude Code hooks, and hash-bound CI gates." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="agentgloss" />
     <meta property="og:image" content="https://caffeine.ai/imgs/share-logo.jpeg" />
-    <meta property="og:image:alt" content="agentgloss, a terminal UI for reviewing AI agent Markdown specs and plans" />
+    <meta property="og:image:alt" content="agentgloss, a local-first terminal UI and VS Code reviewer for AI agent specs, plans, and Git diffs" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="agentgloss: review AI agent specs and plans in your terminal UI and VS Code" />
-    <meta name="twitter:description" content="agentgloss is a free, open-source (MIT) Rust terminal UI for AI agent spec review. Annotate Markdown specs and Claude Code plans inline, then hand your agent a numbered, paste-ready review." />
+    <meta name="twitter:title" content="agentgloss: review AI agent specs, plans, and diffs in your terminal UI and VS Code" />
+    <meta name="twitter:description" content="Local-first, zero-network Rust reviewer for AI agent specs, plans, and local Git diffs in your terminal UI and VS Code — with stdio MCP, Claude Code hooks, and hash-bound CI gates." />
     <meta name="twitter:image" content="https://caffeine.ai/imgs/share-logo.jpeg" />
-    <meta name="twitter:image:alt" content="agentgloss, a terminal UI for reviewing AI agent Markdown specs and plans" />
+    <meta name="twitter:image:alt" content="agentgloss, a local-first terminal UI and VS Code reviewer for AI agent specs, plans, and Git diffs" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preload" href="/assets/fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/Satoshi.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,11 +29,11 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "agentgloss",
-        "description": "Open-source Rust terminal UI for reviewing long Markdown specs and plans produced by AI coding agents. Annotate inline with comments and suggested edits anchored to exact lines, then hand your agent a numbered, paste-ready review.",
+        "description": "Local-first, zero-network Rust terminal UI and VS Code reviewer for AI coding agent specs, plans, and local Git diffs. Includes a zero-port stdio MCP server, Claude Code ExitPlanMode hook, multi-round CJK-aware re-anchoring, and CI spec approval gates.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows, VS Code",
-        "availableOnDevice": "Linux x86_64, macOS Apple Silicon, Windows, VS Code (VS Code Extension Marketplace)",
-        "softwareVersion": "1.0.1",
+        "availableOnDevice": "Linux x86_64 & arm64, macOS Apple Silicon & Intel, Windows x86_64, VS Code (VS Code Extension Marketplace)",
+        "softwareVersion": "1.3.0",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://github.com/AgingChan/agentgloss",
         "codeRepository": "https://github.com/AgingChan/agentgloss",
@@ -57,7 +57,7 @@
             "name": "What is agentgloss?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "agentgloss is a free, open-source (MIT) terminal UI written in Rust for reviewing long Markdown specs and plans produced by AI coding agents. You annotate the document inline with comments and suggested edits anchored to exact lines, then hand your agent a numbered, paste-ready review."
+              "text": "agentgloss is a free, open-source (MIT) local-first reviewer written in Rust for Markdown specs, AI coding agent plans, and local Git diffs. Annotate inline in your terminal UI or VS Code with comments and suggested edits anchored to exact lines, then hand your agent a numbered review via CLI, stdio MCP, or Claude Code hooks."
             }
           },
           {
@@ -65,7 +65,23 @@
             "name": "How do I review Claude Code plans with agentgloss?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run agloss install claude once to add the Claude Code recipe. When Claude Code writes a spec or plan, it runs agloss request. You open it with agloss review, add comments and suggested edits, and sign off with F10. Claude Code then runs agloss export or agloss wait, addresses each numbered item, and runs agloss resolve."
+              "text": "Run agloss install claude --hook to intercept ExitPlanMode automatically, or add the zero-port MCP server with claude mcp add --scope user agentgloss -- agloss mcp. You can also run agloss install claude for the classic request/review/export/resolve slash command workflow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does agentgloss open a local port or send data over the network?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. agentgloss makes zero network calls, collects no telemetry, and opens zero TCP or HTTP ports. Both agloss mcp and the VS Code bridge communicate strictly over stdin/stdout, making it safe for air-gapped and enterprise environments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I review code diffs, not just Markdown plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Run agloss diff (or agloss diff --staged / agloss diff main...HEAD) to turn local Git changes into a structured Markdown review artifact. You get the same TUI and VS Code review experience, and unresolved comments automatically re-anchor across code revision rounds."
             }
           },
           {
@@ -81,7 +97,7 @@
             "name": "Which platforms does agentgloss support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "agentgloss 1.0.1 is built in Rust and supports Linux x86_64, macOS on Apple Silicon and Windows. Install it with the curl install script or with cargo install agentgloss. agentgloss is also available on the VS Code Extension Marketplace."
+              "text": "agentgloss 1.3.0 is built in Rust and supports Linux x86_64, macOS on Apple Silicon and Windows — plus Linux arm64 and Intel macOS. Install with curl (install.sh), PowerShell (install.ps1), or cargo install agentgloss. agentgloss is also available on the VS Code Extension Marketplace."
             }
           },
           {
@@ -89,7 +105,7 @@
             "name": "Does agentgloss work in VS Code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. agentgloss is available on the VS Code Extension Marketplace. Find it by searching agentgloss in the VS Code Extensions view."
+              "text": "Yes. agentgloss is available on the VS Code Extension Marketplace (InnopiaPteLtd.agentgloss) with Contents/Comments sidebars and a full-screen zoomable Mermaid v11 viewer. Find it by searching agentgloss in the VS Code Extensions view — it shares the exact same *.review.json sidecar with the terminal TUI."
             }
           },
           {
@@ -97,7 +113,7 @@
             "name": "How is agentgloss different from reviewing in chat?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In chat, feedback on a long spec is detached from the text and easy to lose. agentgloss anchors every comment and suggested edit to exact lines and paragraphs, renders the Markdown in your terminal, keeps review state in a sidecar JSON file, and carries unresolved items forward across review rounds by re-anchoring them by quote and context."
+              "text": "In chat, feedback on a long spec is detached from the text and easy to lose. agentgloss anchors every comment and suggested edit to exact lines and paragraphs, renders Markdown and Mermaid in your terminal or VS Code, keeps review state in a sidecar JSON file, carries unresolved items forward across rounds (including CJK text), and binds approvals to the file's SHA-256 hash for CI gating via agloss check."
             }
           },
           {
@@ -105,7 +121,7 @@
             "name": "What is the agloss command?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "agloss is the short command for agentgloss. After installing, run agloss review, agloss request and the other subcommands from your terminal."
+              "text": "agloss is the short command for agentgloss. After installing, run agloss review, agloss diff, agloss mcp, agloss check, agloss request and the other subcommands from your terminal."
             }
           }
         ]
